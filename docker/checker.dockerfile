@@ -16,10 +16,10 @@ RUN ldd /app/build-release/services/checker/checker | grep "=>" | awk '{print $3
 FROM ubuntu:24.04 AS checker
 
 RUN apt update && apt install -y build-essential sudo cmake netcat-traditional git && apt clean all
-RUN if [ ! -z "$(id 1000 2>&1 | grep 'no such')" ]; then \
-		useradd -m -u 1000 checker;\
+RUN if [ ! -z "$(id 1001 2>&1 | grep 'no such')" ]; then \
+		useradd -m -u 1001 checker;\
 	else \
-		usermod --login checker --move-home --home /home/checker $(getent passwd 1000 | cut -d ':' -f1);\
+		usermod --login checker --move-home --home /home/checker $(getent passwd 1001 | cut -d ':' -f1);\
 	fi
 
 COPY --from=builder --chown=checker:checker /app/build-release/services/checker/checker /app/checker

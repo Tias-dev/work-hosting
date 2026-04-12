@@ -241,7 +241,12 @@ checkMakeBuild() {
   fi
 
 	find . -type f \( -name "*.o" -or -name "*.out" -or -name "*.exe" \) -delete
-  message=$(sed 's/gcc/gcc $(SOME_BUILD_FLAGS)/' -i ./Makefile 2>/dev/stdout)
+  message=$(find . -iname "makefile" -exec sed 's/gcc/gcc $(SOME_BUILD_FLAGS)/' -i {} 2>/dev/stdout \;)
+  if [ "$?" != "0" ]; then
+    echo "$message"
+    return 1
+  fi
+	message=$(find . -iname "makefile" -exec sed 's/\t\(.*\)make/\t\1 SOME_BUILD_FLAGS=$(SOME_BUILD_FLAGS) make/' -i {} 2>/dev/stdout \;)
   if [ "$?" != "0" ]; then
     echo "$message"
     return 1

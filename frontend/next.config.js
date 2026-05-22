@@ -5,7 +5,7 @@ module.exports = {
   experimental: {
     serverActions: {
       // edit: updated to new key. Was previously `allowedForwardedHosts`
-      allowedOrigins: ["web:3000", "localhost:80", "nginx", "*"],
+	    allowedOrigins: ["web:3000", "localhost:80", "nginx", "www.tias-dev.tech:444"],
     },
   },
 };

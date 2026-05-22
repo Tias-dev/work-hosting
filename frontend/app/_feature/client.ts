@@ -4,7 +4,7 @@ const getBaseUrl = () => {
 };
 
 export const getNginxUrl = () => {
-	return "http://nginx:8080";
+	return "http://nginx:81";
 }
 
 export const baseUrl = getBaseUrl();

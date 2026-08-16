@@ -14,6 +14,7 @@ AuthCheckerFactory::AuthCheckerFactory(
 
 server::handlers::auth::AuthCheckerBasePtr AuthCheckerFactory::MakeAuthChecker(
     const server::handlers::auth::HandlerAuthConfig &authConfig) const {
+  
   auto scopes = authConfig["scopes"].As<server::auth::UserScopes>({});
   return std::make_shared<AuthCheckerBearer>(redis_, redisCC_,
                                              std::move(scopes));

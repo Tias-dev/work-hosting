@@ -41,3 +41,6 @@ __pycache__
 *.out
 *.app
 
+# nix result ignore
+result
+.direnv/

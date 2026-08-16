@@ -51,6 +51,8 @@ userver_testsuite_add(
 	--service-source-dir=${CMAKE_CURRENT_SOURCE_DIR}
 )
 
+install(TARGETS api)
+
 # unit
 file(GLOB_RECURSE unittest_src LIST_DIRECTORIES FALSE ./tests/unit/*.cpp)
 add_executable(unittest-api ${unittest_src})
